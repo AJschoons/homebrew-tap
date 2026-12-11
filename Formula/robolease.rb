@@ -3,9 +3,9 @@ class Robolease < Formula
 
   desc "Lease simulators and devices to agents, scripts, and people"
   homepage "https://github.com/AJschoons/robolease"
-  url "https://github.com/AJschoons/robolease/archive/refs/tags/v0.1.0.tar.gz"
+  url "https://github.com/AJschoons/robolease/archive/refs/tags/v0.1.1.tar.gz"
   # The tag's tarball does not exist until the tag is pushed; its sha256 is filled in then.
-  sha256 "cb67a3027d0615297ca54ecc27d0024e1cec48e196073b31df87848b0f5dff9c"
+  sha256 "07f6a209eed47005a8daba2057b9a9727980901f0dd1fcbff1ab0260b7b8e109"
   license "MIT"
 
   depends_on "python@3.13"
@@ -18,6 +18,19 @@ class Robolease < Formula
 
   def install
     virtualenv_install_with_resources
+    # After the virtualenv: install moves skills/ away, and the package build reads it.
+    pkgshare.install "skills"
+  end
+
+  def caveats
+    <<~EOS
+      The agent skills are in #{opt_pkgshare}/skills, a folder that stays put across upgrades.
+      For a harness that reads ~/.claude/skills, link each one there:
+        ln -s #{opt_pkgshare}/skills/robolease ~/.claude/skills/
+        ln -s #{opt_pkgshare}/skills/robolease-setup ~/.claude/skills/
+      Other harnesses, and other ways to get the skills:
+        https://github.com/AJschoons/robolease/blob/main/docs/agents.md
+    EOS
   end
 
   test do
@@ -27,5 +40,10 @@ class Robolease < Formula
       {"schema": 1, "default_runtime": "iOS 27.2", "devices": []}
     JSON
     assert_match "No pool device found", shell_output("#{bin}/robolease status --spec #{testpath}/pool.json", 4)
+    assert_path_exists pkgshare/"skills/robolease/SKILL.md"
+    assert_path_exists pkgshare/"skills/robolease-setup/SKILL.md"
+    system bin/"robolease-admin", "skills", "--to", testpath/"skills"
+    assert_path_exists testpath/"skills/robolease/SKILL.md"
+    assert_path_exists testpath/"skills/robolease-setup/SKILL.md"
   end
 end
