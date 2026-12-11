@@ -3,9 +3,9 @@ class Robolease < Formula
 
   desc "Lease simulators and devices to agents, scripts, and people"
   homepage "https://github.com/AJschoons/robolease"
-  url "https://github.com/AJschoons/robolease/archive/refs/tags/v0.1.1.tar.gz"
+  url "https://github.com/AJschoons/robolease/archive/refs/tags/v0.1.2.tar.gz"
   # The tag's tarball does not exist until the tag is pushed; its sha256 is filled in then.
-  sha256 "07f6a209eed47005a8daba2057b9a9727980901f0dd1fcbff1ab0260b7b8e109"
+  sha256 "c0f8eb4f740ed97c54ac71c65425d54b8e9734b8a7be3dd41c10fd1d840d7bf8"
   license "MIT"
 
   depends_on "python@3.13"
