@@ -5,7 +5,7 @@ macOS. Homebrew names this tap `ajschoons/tap`.
 
 | Formula | What it does |
 |---|---|
-| [`robolease`](Formula/robolease.rb) | Lease simulators and devices to agents, scripts, and people |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AJschoons/robolease/main/assets/logo-mark-dark.svg"><img src="https://raw.githubusercontent.com/AJschoons/robolease/main/assets/logo-mark-light.svg" width="20" height="20" align="top" alt="The RoboLease mark"></picture> [`robolease`](Formula/robolease.rb) | Lease simulators and devices to agents, scripts, and people |
 
 ## Install
 
