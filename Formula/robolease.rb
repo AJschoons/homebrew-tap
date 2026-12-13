@@ -3,9 +3,9 @@ class Robolease < Formula
 
   desc "Lease simulators and devices to agents, scripts, and people"
   homepage "https://github.com/AJschoons/robolease"
-  url "https://github.com/AJschoons/robolease/archive/refs/tags/v0.1.2.tar.gz"
+  url "https://github.com/AJschoons/robolease/archive/refs/tags/v0.1.3.tar.gz"
   # The tag's tarball does not exist until the tag is pushed; its sha256 is filled in then.
-  sha256 "c0f8eb4f740ed97c54ac71c65425d54b8e9734b8a7be3dd41c10fd1d840d7bf8"
+  sha256 "003252918cb734729560910a22886d66e4e1f9f7491e4b42c0f22269c3bf2273"
   license "MIT"
 
   depends_on "python@3.13"
@@ -28,8 +28,9 @@ class Robolease < Formula
       For a harness that reads ~/.claude/skills, link each one there:
         ln -s #{opt_pkgshare}/skills/robolease ~/.claude/skills/
         ln -s #{opt_pkgshare}/skills/robolease-setup ~/.claude/skills/
+      With the Claude Code plugin, skip the links: the plugin brings its own skills.
       Other harnesses, and other ways to get the skills:
-        https://github.com/AJschoons/robolease/blob/main/docs/agents.md
+        https://github.com/AJschoons/robolease/blob/v#{version}/docs/agents.md
     EOS
   end
 
